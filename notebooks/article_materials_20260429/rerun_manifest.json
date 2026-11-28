@@ -1,0 +1,7 @@
+{
+  "run_id": "20260429_033719",
+  "branch": "depth-only-baseline",
+  "repo_head": "d0e33d03c1003fb75f19af9179327e827647dbde",
+  "substantial_nse_threshold": 0.02,
+  "export_dir": "/content/drive/MyDrive/bellinge/manual_exports/final_article_rerun_20260429_033719"
+}

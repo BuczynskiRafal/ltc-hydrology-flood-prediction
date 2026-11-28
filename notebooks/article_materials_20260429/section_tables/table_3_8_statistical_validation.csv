@@ -1,0 +1,7 @@
+comparison,group,delta_nse,delta_nse_95ci,delta_mae,wilcoxon_bonferroni
+dual-branch LNN minus GRU depth-only,all_sensors,0.039,"[0.034, 0.044]",-0.013,p < 0.001
+dual-branch LNN minus GRU depth-only,non_pump_mean,0.043,"[0.039, 0.046]",-0.017,p < 0.001
+dual-branch LNN minus GRU depth-only,pump_only,0.024,"[0.003, 0.046]",-0.001,n.s.
+dual-branch LNN minus single-branch LNN,all_sensors,0.091,"[0.087, 0.095]",-0.017,p < 0.001
+dual-branch LNN minus single-branch LNN,non_pump_mean,0.002,"[0.000, 0.005]",-0.005,p < 0.001
+dual-branch LNN minus single-branch LNN,pump_only,0.446,"[0.427, 0.464]",-0.067,p < 0.001

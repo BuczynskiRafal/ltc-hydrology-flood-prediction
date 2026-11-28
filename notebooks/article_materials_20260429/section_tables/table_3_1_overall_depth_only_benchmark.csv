@@ -1,0 +1,7 @@
+model,objective,all_sensors_nse,all_sensors_rmse,all_sensors_mae,non_pump_mean_nse,non_pump_mean_rmse,non_pump_mean_mae,pump_only_nse,pump_only_rmse,pump_only_mae
+MLP,MSE regression,0.664,0.140,0.085,0.841,0.115,0.057,-0.044,0.236,0.199
+TCN,MSE regression,0.715,0.134,0.075,0.899,0.110,0.044,-0.018,0.233,0.198
+LSTM,MSE regression,0.747,0.136,0.068,0.882,0.119,0.046,0.204,0.206,0.158
+GRU,MSE regression,0.810,0.127,0.063,0.904,0.116,0.047,0.435,0.174,0.126
+single-branch LNN,MSE regression,0.758,0.119,0.066,0.944,0.092,0.035,0.014,0.230,0.192
+dual-branch LNN,MSE regression,0.849,0.107,0.049,0.946,0.091,0.030,0.459,0.170,0.125

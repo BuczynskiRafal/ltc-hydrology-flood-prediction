@@ -1,0 +1,4 @@
+perspective,rank_1,rank_2,rank_3,rank_4,rank_5,rank_6
+all_sensors,dual-branch LNN (0.849),GRU (0.810),single-branch LNN (0.758),LSTM (0.747),TCN (0.715),MLP (0.664)
+non_pump_mean,dual-branch LNN (0.946),single-branch LNN (0.944),GRU (0.904),TCN (0.899),LSTM (0.882),MLP (0.841)
+pump_only,dual-branch LNN (0.459),GRU (0.435),LSTM (0.204),single-branch LNN (0.014),TCN (-0.018),MLP (-0.044)

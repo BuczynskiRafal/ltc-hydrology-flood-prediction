@@ -1,0 +1,7 @@
+model,nse,rmse,mae,peak_error_pct,volume_error_pct
+dual-branch LNN,0.459,0.170,0.125,6.859,2.080
+single-branch LNN,0.014,0.230,0.192,0.824,2.908
+GRU depth-only,0.435,0.174,0.126,39.904,5.018
+LSTM depth-only,0.204,0.206,0.158,35.600,8.624
+TCN depth-only,-0.018,0.233,0.198,18.152,7.163
+MLP depth-only,-0.044,0.236,0.199,12.239,9.471

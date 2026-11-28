@@ -1,0 +1,2 @@
+reference,engine,device,warmup_iterations,timing_iterations,median_wall_clock_s,mean_wall_clock_s,std_wall_clock_s,min_wall_clock_s,max_wall_clock_s,start_date,start_time,end_date,end_time,report_step
+/content/bellinge/data/swmm_inputs/period_008.inp,pyswmm,CPU,1,5,50.963,51.588,1.36,50.692,53.945,08/10/2019,06:43:00,08/10/2019,16:19:00,00:01:00

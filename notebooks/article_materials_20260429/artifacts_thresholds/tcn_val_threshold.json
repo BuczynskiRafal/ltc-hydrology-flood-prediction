@@ -1,0 +1,70 @@
+{
+  "model": "tcn",
+  "selection_split": "val",
+  "threshold": 0.00014674634439870715,
+  "metrics": {
+    "F1": 0.08876560332871013,
+    "Precision": 0.046511627906976744,
+    "Recall": 0.9696969696969697,
+    "ROC-AUC": 0.9503426264901905
+  },
+  "checkpoint_path": "artifacts/checkpoints/tcn/best_model.pt",
+  "canonical_config_path": "configs/tcn_regression_config.yaml",
+  "config_source": "checkpoint",
+  "runtime_metadata": {
+    "model_name": "tcn",
+    "seed": 42,
+    "device": "cuda",
+    "schema_version": 2,
+    "git_sha": "d0e33d03c1003fb75f19af9179327e827647dbde",
+    "library_versions": {
+      "python": "3.12.13",
+      "numpy": "2.0.2",
+      "torch": "2.10.0+cu128"
+    },
+    "dataset_fingerprint": "fd4ddb9cf04e3201294c9bb56c364be465f994c37b24fa49d0c377ebb04a0995",
+    "data_splits": [
+      {
+        "split": "val",
+        "use_reduced": true,
+        "files": {
+          "X": {
+            "path": "/content/bellinge/data/final_regression/val_X_reduced.npy",
+            "shape": [
+              7135,
+              45,
+              31
+            ],
+            "dtype": "float32",
+            "sha256": "2af927476e93eaef630cba77b2db39d61b3ecf13b8ea172a971b8ee4a607a4c2"
+          },
+          "y_depths": {
+            "path": "/content/bellinge/data/final_regression/val_y_depths.npy",
+            "shape": [
+              7135,
+              5
+            ],
+            "dtype": "float32",
+            "sha256": "c49d3985891e6e93aa24cd20ae6d5d9b2f75ecc12ac5848f9494d02601935e74"
+          },
+          "y_overflow": {
+            "path": "/content/bellinge/data/final_regression/val_y_overflow.npy",
+            "shape": [
+              7135
+            ],
+            "dtype": "int32",
+            "sha256": "5b9cdc1cdc136274158a76068454ff62df048d168eb9dd756979416b5ec23a33"
+          },
+          "flood_mask": {
+            "path": "/content/bellinge/data/final_regression/val_flood_mask.npy",
+            "shape": [
+              7135
+            ],
+            "dtype": "float32",
+            "sha256": "1e32882ba862f07fdf6618647059251086fb0edeeefba861a8bc5d4d5789b6bc"
+          }
+        }
+      }
+    ]
+  }
+}

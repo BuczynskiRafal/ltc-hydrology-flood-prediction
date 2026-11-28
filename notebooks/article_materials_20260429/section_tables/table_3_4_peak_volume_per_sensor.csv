@@ -1,0 +1,26 @@
+model,sensor,peak_error_pct,volume_error_pct
+MLP depth-only,G71F05R_LevelBasin,3.793,7.314
+MLP depth-only,G71F05R_LevelInlet,40.138,0.375
+MLP depth-only,G71F05R_position,0.128,5.083
+MLP depth-only,G71F68Y_LevelPS,1.597,1.530
+MLP depth-only,G80F13P_LevelPS,12.239,9.471
+TCN depth-only,G71F05R_LevelBasin,11.577,3.633
+TCN depth-only,G71F05R_LevelInlet,32.667,5.563
+TCN depth-only,G71F05R_position,13.928,2.870
+TCN depth-only,G71F68Y_LevelPS,2.310,1.600
+TCN depth-only,G80F13P_LevelPS,18.152,7.163
+LSTM depth-only,G71F05R_LevelBasin,6.166,2.009
+LSTM depth-only,G71F05R_LevelInlet,35.060,2.445
+LSTM depth-only,G71F05R_position,5.359,3.756
+LSTM depth-only,G71F68Y_LevelPS,2.703,0.023
+LSTM depth-only,G80F13P_LevelPS,35.600,8.624
+GRU depth-only,G71F05R_LevelBasin,8.214,3.712
+GRU depth-only,G71F05R_LevelInlet,39.953,3.565
+GRU depth-only,G71F05R_position,27.266,5.562
+GRU depth-only,G71F68Y_LevelPS,4.454,0.857
+GRU depth-only,G80F13P_LevelPS,39.904,5.018
+dual-branch LNN,G71F05R_LevelBasin,1.056,0.970
+dual-branch LNN,G71F05R_LevelInlet,30.726,1.918
+dual-branch LNN,G71F05R_position,27.484,0.681
+dual-branch LNN,G71F68Y_LevelPS,2.550,0.602
+dual-branch LNN,G80F13P_LevelPS,6.859,2.080
