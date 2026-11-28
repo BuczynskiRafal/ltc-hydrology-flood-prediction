@@ -14,37 +14,28 @@ Rafał Buczyński, *"Liquid Time-Constant Networks for Water Level Forecasting i
 - automated checks in `tests/`
 - Colab notebooks and helper script in `notebooks/`
 - final manuscript tables and result summaries in `notebooks/article_materials_20260419/`
-- depth-only baseline control configs in `notebooks/article_materials_20260428/baseline_depth_only/`
+- depth-only baseline control configs, model metrics/manifests, and comparison tables in `notebooks/article_materials_20260428/baseline_depth_only/`
+- full rerun benchmark tables (including `per_sensor_metrics.csv` and `comparison_summary.json`), baseline release manifests/metrics, and validation thresholds in `notebooks/article_materials_20260429/`
 - machine-readable citation metadata in `CITATION.cff`
 
 ## Included Result Packages
 
 The repository already contains locally versioned result material for:
 
-- baseline models `GRU`, `LSTM`, `TCN`, `MLP` (`notebooks/article_materials_20260419/baselines/`)
-- benchmark summary tables for the manuscript (`notebooks/article_materials_20260419/benchmark/`)
+- baseline models `GRU`, `LSTM`, `TCN`, `MLP` (`notebooks/article_materials_20260419/baselines/` and `notebooks/article_materials_20260429/artifacts_results_release/`)
+- depth-only baseline control study (`notebooks/article_materials_20260428/baseline_depth_only/comparison/` and `notebooks/article_materials_20260428/baseline_depth_only/models/`)
+- benchmark summary and per-sensor tables for the manuscript (`notebooks/article_materials_20260419/benchmark/` and `notebooks/article_materials_20260429/final_article_rerun/per_sensor_metrics.csv`, `comparison_summary.json`)
 - config snapshots for the key LNN variants:
   `stable_seed42`, `pump_aware_global`, `dual_branch` (`notebooks/article_materials_20260419/lnn_variants/`)
 
-## Large Artifacts Kept Outside Git
+## Large Artifacts & Release Archive
 
-The following remain intentionally outside the repository because they are runtime-sized
-or were stored on Google Drive during experimentation:
+Runtime-sized binary assets remain intentionally outside Git history. The legacy Google Drive experiment folders previously referenced here are no longer available. Instead, verified binary artifacts and the consolidated evaluation bundle are distributed via GitHub Releases, and all remaining datasets/checkpoints can be regenerated deterministically from the public source data:
 
-- prepared regression tensors (`data/final_regression/`, `data/final_regression_pump_aware/`)
-- checkpoints (`artifacts/`)
-- raw predictions `.npz`
-- large notebook export directories
-- raw benchmark folders on Google Drive
-
-Direct Google Drive links to those archived assets:
-
-- **Final Benchmark Folder (`final_article_benchmark_dual_branch`):** [Drive Folder](https://drive.google.com/drive/folders/12p2XcHdqfhX3uWg9Q6Hi6TKpuMWFSA-a) · [`per_sensor_metrics.csv`](https://drive.google.com/file/d/19joS3jvEF9Hs_Rss7BA6xc2pbJXL3ZQJ/view?usp=drivesdk) · [`comparison_summary.json`](https://drive.google.com/file/d/1ubxNcp2SBURDy08OzaH2wWyoBUmLxdo5/view?usp=drivesdk)
-- **Primary Single-Branch LNN (`SB-LNN` / `stable_seed42`):** [Folder](https://drive.google.com/drive/folders/1BQXIxBxBNZKwJ6y6_DZg2QLU8lMNta2y) · [Config](https://drive.google.com/file/d/1WYmQcs4MNwUuTEVDjbXcrm5tqV7LDvt2/view?usp=drivesdk) · [Metrics](https://drive.google.com/file/d/1Z2XwJVerEB-wMBjW6UEaZN6IVLxcQhNL/view?usp=drivesdk) · [Manifest](https://drive.google.com/file/d/1apzfJYiN98JbPxmVz3cySzeGnSGPLt1g/view?usp=drivesdk)
-- **Dual-Branch LNN (`DB-LNN` / `dual_branch`, pump-pathway extension):** [Folder](https://drive.google.com/drive/folders/1NllHUEhvoFVPFT2wMXuu8mzve2ZJcciU) · [Config](https://drive.google.com/file/d/1UJlaql60OgWczRsjiCOpSPg5LY9lIF5Y/view?usp=drivesdk) · [Metrics](https://drive.google.com/file/d/1ocESFst4xzfuLeP579z6w6AjzVJvzTEs/view?usp=drivesdk) · [Manifest](https://drive.google.com/file/d/1cdubpUAVGc-8HDOOswbMlfaY9tjm-Efc/view?usp=drivesdk)
-- **Global Pump-Aware LNN (`pump_aware_global`):** [Folder](https://drive.google.com/drive/folders/16u9UnPzE7lqmfHNwIQtziJPA7jqibIGu) · [Config](https://drive.google.com/file/d/189z0sEpybdPrXgt9ZXHA7Hc3kCwhVas2/view?usp=drivesdk) · [Metrics](https://drive.google.com/file/d/1k6RgoprylVX7zhvvi4_CeBfDdm2zfD_r/view?usp=drivesdk) · [Manifest](https://drive.google.com/file/d/1ePwnvKe_no3So5WL8qxo1kpEMi8WE8iz/view?usp=drivesdk)
+- **GitHub Release Archive (`bellinge_reproduction_artifacts_v1.0.0.tar.gz`):** hosted on [Release `v1.0.0`](https://github.com/BuczynskiRafal/ltc-hydrology-flood-prediction/releases/tag/v1.0.0) — includes trained multitask baseline `.pt` checkpoints (`GRU`, `LSTM`, `TCN`, `MLP`), depth-only test `.npz` predictions, the full benchmark/per-sensor CSV and JSON tables, baseline manifests/thresholds, and exact LNN YAML configs.
+- **Prepared Regression Tensors (`data/final_regression/`, `data/final_regression_pump_aware/`):** not redistributed as precomputed `.npy` binaries; regenerate them from the public Bellinge dataset (Pedersen et al., 2021, *Earth Syst. Sci. Data*, 13, 4779–4798, DOI: [`10.5194/essd-13-4779-2021`](https://doi.org/10.5194/essd-13-4779-2021)) using [`notebooks/bellinge_reproduction_colab.ipynb`](notebooks/bellinge_reproduction_colab.ipynb) (or the canonical `src/` preprocessing pipeline) followed by `python -m experiments.build_pump_aware_dataset`.
+- **LNN Variant Checkpoints & Raw Predictions (`SB-LNN` / `stable_seed42`, `DB-LNN` / `dual_branch`, `pump_aware_global`):** legacy Google Drive `.pt` checkpoints and `.npz` prediction arrays are no longer available; reproduce them deterministically (`seed=42`) using `python -m experiments.cli train lnn --config ...` and `python -m experiments.cli evaluate lnn --config ...` with the exact committed configs under `notebooks/article_materials_20260419/lnn_variants/`.
 
 ## Key Manuscript Conclusion
 
 The primary **Single-Branch LNN (`SB-LNN` / `stable_seed42`)** accurately models the continuous hydraulic response of the gravity-driven network (`non_pump_NSE = 0.9442`), with adaptive time constants ($\tau$) separating system-wide hydraulic processes from local control actions. To address the switching discontinuity of the threshold-controlled pumping station (`G80F13P_LevelPS`), the **Dual-Branch LNN (`DB-LNN` / `dual_branch`)** extension isolates the pump pathway, raising `pump_NSE` from `0.0135` (`SB-LNN`) to `0.4594` and overall mean `NSE` to `0.8489` while preserving `non_pump_NSE = 0.9463` (*Water* 2026, 18(17), 2169).
-

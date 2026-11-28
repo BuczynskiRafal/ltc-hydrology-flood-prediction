@@ -170,11 +170,12 @@ Additional pivot tables tracked in Git:
 - `experiments/` — shared CLI (`cli.py`), training and evaluation pipeline (`regression_pipeline.py`), pump-aware dataset builder, depth-only control benchmark, ablation/robustness/attribution/uncertainty scripts, and statistical comparison tools
 - `configs/` — YAML training configurations for multitask baselines (`configs/*.yaml`) and depth-only control baselines (`configs/baseline_depth_only/*.yaml`)
 - `notebooks/article_materials_20260419/` — local snapshot of manuscript benchmark tables (`benchmark/`), baseline evaluation manifests/metrics (`baselines/`), and LNN variant configurations (`lnn_variants/`)
-- `notebooks/article_materials_20260428/baseline_depth_only/` — configs and runner documentation for the depth-only baseline control experiment
+- `notebooks/article_materials_20260428/baseline_depth_only/` — configs, per-model metrics/manifests, comparison tables, and runner documentation for the depth-only baseline control experiment
+- `notebooks/article_materials_20260429/` — full rerun benchmark outputs (`final_article_rerun/per_sensor_metrics.csv`, `final_article_rerun/comparison_summary.json`), baseline release manifests/metrics, and validation thresholds
 - `notebooks/bellinge_full_pipeline.ipynb` & `notebooks/bellinge_reproduction_colab.ipynb` — Colab notebooks for end-to-end data preparation and experiment reproduction
 - `tests/` — unit and smoke tests covering model shape contracts, LNN $\tau$ dynamics, deterministic seeding, time-gap windowing, CLI dispatch, and publication scripts
 - `CITATION.cff` — machine-readable citation metadata for GitHub and reference managers
-- `REPRODUCTION_AND_RESULTS.md` — manifest of git-tracked vs. Google Drive-hosted artifacts
+- `REPRODUCTION_AND_RESULTS.md` — manifest of git-tracked result packages, GitHub Release binary artifacts, and end-to-end reproduction instructions
 
 ---
 
@@ -264,16 +265,21 @@ Test modules:
 
 ---
 
-## Large Artifacts & Google Drive Links
+## Archived Artifacts & End-to-End Reproduction
 
-Runtime-sized binary assets (raw inputs in `downloaded/`, materialized `.npy` tensors in `data/final_regression/` and `data/final_regression_pump_aware/`, model checkpoints in `artifacts/`, and raw `.npz` prediction arrays) are kept outside Git. Direct links to the archived Google Drive experiment artifacts are listed below (and in [`REPRODUCTION_AND_RESULTS.md`](REPRODUCTION_AND_RESULTS.md)):
+Runtime-sized binary assets (raw inputs in `downloaded/`, materialized `.npy` tensors in `data/final_regression/` and `data/final_regression_pump_aware/`, model checkpoints in `artifacts/`, and raw `.npz` prediction arrays) are kept outside Git history. The legacy Google Drive links have been retired; all evaluation tables and variant configurations are tracked directly in the repository, and verified binary artifacts are hosted via GitHub Releases (see also [`REPRODUCTION_AND_RESULTS.md`](REPRODUCTION_AND_RESULTS.md)):
 
-- **Final Benchmark Folder (`final_article_benchmark_dual_branch`):** [Google Drive Folder](https://drive.google.com/drive/folders/12p2XcHdqfhX3uWg9Q6Hi6TKpuMWFSA-a)
-  - [`per_sensor_metrics.csv`](https://drive.google.com/file/d/19joS3jvEF9Hs_Rss7BA6xc2pbJXL3ZQJ/view?usp=drivesdk)
-  - [`comparison_summary.json`](https://drive.google.com/file/d/1ubxNcp2SBURDy08OzaH2wWyoBUmLxdo5/view?usp=drivesdk)
-- **Primary Single-Branch LNN (`SB-LNN` / `stable_seed42`):** [Folder](https://drive.google.com/drive/folders/1BQXIxBxBNZKwJ6y6_DZg2QLU8lMNta2y) · [Config](https://drive.google.com/file/d/1WYmQcs4MNwUuTEVDjbXcrm5tqV7LDvt2/view?usp=drivesdk) · [Metrics](https://drive.google.com/file/d/1Z2XwJVerEB-wMBjW6UEaZN6IVLxcQhNL/view?usp=drivesdk) · [Manifest](https://drive.google.com/file/d/1apzfJYiN98JbPxmVz3cySzeGnSGPLt1g/view?usp=drivesdk)
-- **Dual-Branch LNN (`DB-LNN` / `dual_branch`, pump-pathway extension):** [Folder](https://drive.google.com/drive/folders/1NllHUEhvoFVPFT2wMXuu8mzve2ZJcciU) · [Config](https://drive.google.com/file/d/1UJlaql60OgWczRsjiCOpSPg5LY9lIF5Y/view?usp=drivesdk) · [Metrics](https://drive.google.com/file/d/1ocESFst4xzfuLeP579z6w6AjzVJvzTEs/view?usp=drivesdk) · [Manifest](https://drive.google.com/file/d/1cdubpUAVGc-8HDOOswbMlfaY9tjm-Efc/view?usp=drivesdk)
-- **Global Pump-Aware LNN (`pump_aware_global`):** [Folder](https://drive.google.com/drive/folders/16u9UnPzE7lqmfHNwIQtziJPA7jqibIGu) · [Config](https://drive.google.com/file/d/189z0sEpybdPrXgt9ZXHA7Hc3kCwhVas2/view?usp=drivesdk) · [Metrics](https://drive.google.com/file/d/1k6RgoprylVX7zhvvi4_CeBfDdm2zfD_r/view?usp=drivesdk) · [Manifest](https://drive.google.com/file/d/1ePwnvKe_no3So5WL8qxo1kpEMi8WE8iz/view?usp=drivesdk)
+- **In-Repository Benchmark Tables & Metrics:**
+  - [`notebooks/article_materials_20260419/benchmark/comparison_summary.json`](notebooks/article_materials_20260419/benchmark/comparison_summary.json) — primary manuscript benchmark summary
+  - [`notebooks/article_materials_20260429/final_article_rerun/per_sensor_metrics.csv`](notebooks/article_materials_20260429/final_article_rerun/per_sensor_metrics.csv) & [`comparison_summary.json`](notebooks/article_materials_20260429/final_article_rerun/comparison_summary.json) — per-sensor and aggregate rerun metrics
+  - [`notebooks/article_materials_20260428/baseline_depth_only/comparison/depth_only_per_sensor_metrics.csv`](notebooks/article_materials_20260428/baseline_depth_only/comparison/depth_only_per_sensor_metrics.csv) — depth-only control baseline metrics
+- **Exact LNN Variant Configurations (`seed=42`):**
+  - Primary Single-Branch LNN (`SB-LNN` / `stable_seed42`): [`config.yaml`](notebooks/article_materials_20260419/lnn_variants/stable_seed42/config.yaml)
+  - Dual-Branch LNN (`DB-LNN` / `dual_branch`, pump-pathway extension): [`config.yaml`](notebooks/article_materials_20260419/lnn_variants/dual_branch/config.yaml)
+  - Global Pump-Aware LNN (`pump_aware_global`): [`config.yaml`](notebooks/article_materials_20260419/lnn_variants/pump_aware_global/config.yaml)
+- **GitHub Release Binary Bundle ([Release `v1.0.0`](https://github.com/BuczynskiRafal/ltc-hydrology-flood-prediction/releases/tag/v1.0.0)):**
+  - `bellinge_reproduction_artifacts_v1.0.0.tar.gz` — trained multitask baseline `.pt` checkpoints (`GRU`, `LSTM`, `TCN`, `MLP`), depth-only test `.npz` predictions, and consolidated evaluation tables/manifests.
+- **Reproducing `.npy` Tensors & LNN Checkpoints:** Precomputed regression tensors (`data/final_regression/`, `data/final_regression_pump_aware/`) and legacy Google Drive LNN checkpoints (`SB-LNN`, `DB-LNN`, `pump_aware_global`) are not redistributed as prebuilt binaries; regenerate them deterministically from the public Bellinge dataset ([Pedersen et al., 2021](https://doi.org/10.5194/essd-13-4779-2021)) using [`notebooks/bellinge_reproduction_colab.ipynb`](notebooks/bellinge_reproduction_colab.ipynb), `python -m experiments.build_pump_aware_dataset`, and the `experiments.cli` commands above.
 
 ---
 
