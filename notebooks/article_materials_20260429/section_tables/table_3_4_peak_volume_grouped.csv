@@ -1,0 +1,19 @@
+model,group,peak_error_pct,volume_error_pct
+MLP depth-only,all_sensors,11.579,4.755
+MLP depth-only,non_pump_mean,11.414,3.576
+MLP depth-only,pump_only,12.239,9.471
+TCN depth-only,all_sensors,15.727,4.166
+TCN depth-only,non_pump_mean,15.120,3.416
+TCN depth-only,pump_only,18.152,7.163
+LSTM depth-only,all_sensors,16.978,3.371
+LSTM depth-only,non_pump_mean,12.322,2.058
+LSTM depth-only,pump_only,35.600,8.624
+GRU depth-only,all_sensors,23.958,3.743
+GRU depth-only,non_pump_mean,19.972,3.424
+GRU depth-only,pump_only,39.904,5.018
+single-branch LNN,all_sensors,9.193,2.275
+single-branch LNN,non_pump_mean,11.285,2.116
+single-branch LNN,pump_only,0.824,2.908
+dual-branch LNN,all_sensors,13.735,1.250
+dual-branch LNN,non_pump_mean,15.454,1.043
+dual-branch LNN,pump_only,6.859,2.080

@@ -1,0 +1,7 @@
+comparison,group,delta_nse,bootstrap_delta_nse_mean,bootstrap_delta_nse_ci95_low,bootstrap_delta_nse_ci95_high,delta_mae,wilcoxon_abs_error_statistic,wilcoxon_abs_error_p,wilcoxon_p_bonferroni,significant_bonferroni_0_05
+dual-branch LNN minus GRU depth-only,all_sensors,0.03912,0.039113,0.034098,0.044393,-0.013478,13586626.0,0.0,0.0,True
+dual-branch LNN minus GRU depth-only,non_pump_mean,0.042793,0.042801,0.039286,0.046377,-0.016573,6786175.5,0.0,0.0,True
+dual-branch LNN minus GRU depth-only,pump_only,0.024426,0.024508,0.003359,0.04622,-0.0011,21808458.5,0.525097,1.0,False
+dual-branch LNN minus single-branch LNN,all_sensors,0.090895,0.090873,0.086676,0.095127,-0.017153,8006850.0,0.0,0.0,True
+dual-branch LNN minus single-branch LNN,non_pump_mean,0.002153,0.002168,-0.000362,0.00481,-0.004777,13361644.5,0.0,0.0,True
+dual-branch LNN minus single-branch LNN,pump_only,0.445859,0.445811,0.426975,0.464233,-0.066661,8634002.0,0.0,0.0,True

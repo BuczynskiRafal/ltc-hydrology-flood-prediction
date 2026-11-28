@@ -1,0 +1,6 @@
+metric,mean,std
+all_sensors_nse,0.745,0.011
+all_sensors_rmse,0.123,0.003
+all_sensors_mae,0.068,0.002
+peak_error_pct,13.441,5.604
+volume_error_pct,2.387,0.445

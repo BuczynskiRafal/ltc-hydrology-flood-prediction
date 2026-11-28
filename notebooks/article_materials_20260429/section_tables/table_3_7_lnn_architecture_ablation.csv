@@ -1,0 +1,16 @@
+group,metric,single_branch,dual_branch,delta_dual_minus_single
+all_sensors,NSE,0.758,0.849,0.091
+all_sensors,RMSE,0.119,0.107,-0.012
+all_sensors,MAE,0.066,0.049,-0.017
+all_sensors,PeakError_pct,9.193,13.735,4.542
+all_sensors,VolumeError_pct,2.275,1.250,-1.025
+non_pump_mean,NSE,0.944,0.946,0.002
+non_pump_mean,RMSE,0.092,0.091,-0.001
+non_pump_mean,MAE,0.035,0.030,-0.005
+non_pump_mean,PeakError_pct,11.285,15.454,4.169
+non_pump_mean,VolumeError_pct,2.116,1.043,-1.073
+pump_only,NSE,0.014,0.459,0.445
+pump_only,RMSE,0.230,0.170,-0.060
+pump_only,MAE,0.192,0.125,-0.067
+pump_only,PeakError_pct,0.824,6.859,6.035
+pump_only,VolumeError_pct,2.908,2.080,-0.828

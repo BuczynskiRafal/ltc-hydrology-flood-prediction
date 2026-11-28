@@ -1,0 +1,4 @@
+seed,all_sensors_nse,all_sensors_rmse,all_sensors_mae,peak_error_pct,volume_error_pct
+42,0.758,0.119,0.066,9.193,2.275
+43,0.740,0.124,0.069,11.337,2.878
+44,0.738,0.126,0.070,19.792,2.009

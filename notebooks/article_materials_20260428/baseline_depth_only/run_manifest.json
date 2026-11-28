@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-04-29T04:05:13",
+  "task": "baseline_depth_only_benchmark",
+  "models": [
+    "gru",
+    "lstm",
+    "tcn",
+    "mlp"
+  ],
+  "objective": {
+    "depth_weight": 1.0,
+    "overflow_weight": 0.0,
+    "flood_weight": 1.0
+  },
+  "config_paths": {
+    "gru": "configs/baseline_depth_only/gru_depth_only_config.yaml",
+    "lstm": "configs/baseline_depth_only/lstm_depth_only_config.yaml",
+    "tcn": "configs/baseline_depth_only/tcn_depth_only_config.yaml",
+    "mlp": "configs/baseline_depth_only/mlp_depth_only_config.yaml"
+  },
+  "metrics_paths": {
+    "gru": "notebooks/article_materials_20260428/baseline_depth_only/models/gru/gru_depth_only_test_20260429_040512_metrics.json",
+    "lstm": "notebooks/article_materials_20260428/baseline_depth_only/models/lstm/lstm_depth_only_test_20260429_040512_metrics.json",
+    "tcn": "notebooks/article_materials_20260428/baseline_depth_only/models/tcn/tcn_depth_only_test_20260429_040513_metrics.json",
+    "mlp": "notebooks/article_materials_20260428/baseline_depth_only/models/mlp/mlp_depth_only_test_20260429_040513_metrics.json"
+  },
+  "predictions_paths": {
+    "gru": "notebooks/article_materials_20260428/baseline_depth_only/predictions/gru_depth_only_test_20260429_040512_predictions.npz",
+    "lstm": "notebooks/article_materials_20260428/baseline_depth_only/predictions/lstm_depth_only_test_20260429_040512_predictions.npz",
+    "tcn": "notebooks/article_materials_20260428/baseline_depth_only/predictions/tcn_depth_only_test_20260429_040513_predictions.npz",
+    "mlp": "notebooks/article_materials_20260428/baseline_depth_only/predictions/mlp_depth_only_test_20260429_040513_predictions.npz"
+  },
+  "skipped_train": false,
+  "skipped_eval": false
+}

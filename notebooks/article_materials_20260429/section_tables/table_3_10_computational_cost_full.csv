@@ -1,0 +1,8 @@
+model,input_features,sequence_length,trainable_parameters,checkpoint_epoch,cpu_single_sample_median_ms,cpu_batch_256_median_ms,cpu_batch_256_per_sample_median_ms,gpu_single_sample_median_ms,gpu_batch_256_median_ms,gpu_batch_256_per_sample_median_ms,gpu_name,cpu_warmup_iterations,cpu_timing_iterations,gpu_warmup_iterations,gpu_timing_iterations,torch_version
+MLP,31,45,399814,39,0.2148,1.1,0.0043,0.5463,0.5212,0.002,NVIDIA L4,30,300,80,500,2.10.0+cu128
+TCN,31,45,300550,38,2.6231,33.7458,0.1318,1.1254,1.1356,0.0044,NVIDIA L4,30,300,80,500,2.10.0+cu128
+LSTM,31,45,215302,38,0.9411,22.7795,0.089,0.4511,1.6077,0.0063,NVIDIA L4,30,300,80,500,2.10.0+cu128
+GRU,31,45,260742,42,4.2811,56.0416,0.2189,0.4178,1.2513,0.0049,NVIDIA L4,30,300,80,500,2.10.0+cu128
+single-branch LNN,31,45,75784,38,11.4782,28.0452,0.1096,29.1308,27.6316,0.1079,NVIDIA L4,30,300,80,500,2.10.0+cu128
+pump-aware global LNN,36,45,76424,86,11.7762,26.7901,0.1046,28.7759,27.1836,0.1062,NVIDIA L4,30,300,80,500,2.10.0+cu128
+dual-branch LNN,36,45,80905,105,21.9418,46.8365,0.183,56.4941,53.524,0.2091,NVIDIA L4,30,300,80,500,2.10.0+cu128
